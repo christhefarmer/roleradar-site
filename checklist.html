@@ -80,14 +80,14 @@
 </header>
 <main>
 <h1>Beta Checklist</h1>
-<p class="lede">Use RoleRadar as if you'd never seen it. Work down the list, mark each step <b>Works</b>, <b>Problem</b> or <b>Skipped</b>, and note what you saw, especially anything confusing, slow or surprising.</p>
+<p class="lede">Build 9. Start with <b>Reset RoleRadar</b> (step 2), then use RoleRadar as if you'd never seen it. Work down the list, mark each step <b>Works</b>, <b>Problem</b> or <b>Skipped</b>, and note what you saw, especially anything confusing, slow or surprising.</p>
 <p class="meta">Your answers stay in this browser as you go (nothing is sent until you choose to). When you're done, use <b>Email my results</b> or <b>Print</b> at the bottom.</p>
 
 <div class="panel">
   <div class="tester">
     <label class="field" for="tester">Your name <input id="tester" type="text" autocomplete="name" placeholder="e.g. Sam"></label>
     <label class="field" for="mac">Your Mac and macOS <input id="mac" type="text" placeholder="e.g. MacBook Air M2, macOS 27.2"></label>
-    <label class="field" for="build">RoleRadar build <input id="build" type="text" placeholder="RoleRadar ▸ About, e.g. 0.1 (3)"></label>
+    <label class="field" for="build">RoleRadar build <input id="build" type="text" placeholder="RoleRadar ▸ About, e.g. 1.0 (9)"></label>
   </div>
   <div class="print-only">
     <div class="print-field" id="print-tester"></div>
@@ -122,50 +122,58 @@
 </footer>
 <script>
 const GROUPS = [
-  { id: "install", title: "Install and first launch", steps: [
-    { id: "tf-install", t: "Install from TestFlight", how: "Open the <b>TestFlight</b> email or the TestFlight app, choose <b>Accept</b>, then <b>Install</b> next to RoleRadar.", expect: "RoleRadar appears in Applications and opens without a warning." },
-    { id: "first-look", t: "First look", how: "Open RoleRadar. Before clicking anything, look at the window for ten seconds.", expect: "It's clear what RoleRadar is for and what to do first. Write down what you think the first step is." },
-    { id: "welcome", t: "Welcome and getting started", how: "On first launch, read the <b>Welcome to RoleRadar</b> window, then follow the <b>Getting Started</b> list above your roles (its buttons go to each step). Later, <b>Help ▸ Welcome to RoleRadar</b> reopens it.", expect: "It's short, you can skip it with Not Now, and Getting Started ticks off each step as you do it." },
+  { id: "start", title: "Start fresh", steps: [
+    { id: "build", t: "Check you have build 9", how: "Open RoleRadar and choose <b>RoleRadar ▸ About RoleRadar</b>. Type the version in <b>RoleRadar build</b> above.", expect: "It says 1.0 (9). If it doesn't, update it in the TestFlight app first." },
+    { id: "reset", t: "Reset RoleRadar", how: "<b>RoleRadar ▸ Settings ▸ Advanced ▸ Reset RoleRadar…</b>, then <b>Reset RoleRadar</b> to confirm. Then quit RoleRadar (⌘Q) and open it again.", expect: "RoleRadar opens as it did the very first time: the Welcome window, no roles, no résumé. Files you exported before are still in your folders." },
+    { id: "first-look", t: "First look", how: "Before clicking anything, look at the window for ten seconds.", expect: "It's clear what RoleRadar is for and what to do first. Write down what you think the first step is." },
+    { id: "welcome", t: "Welcome and Getting Started", how: "Read the <b>Welcome to RoleRadar</b> window, then follow the <b>Getting Started</b> list (its buttons go to each step). <b>Help ▸ Welcome to RoleRadar</b> reopens it later.", expect: "It says your résumé is the important first step, and Getting Started ticks off each step as you do it." },
+  ]},
+  { id: "resume", title: "Your résumé (the most important part)", steps: [
+    { id: "import", t: "Import your résumé", how: "Click <b>Import Résumé…</b> (Welcome window, Getting Started, or <b>Settings ▸ Résumé</b>) and choose your résumé, ideally a PDF or Word file saved from your editor.", expect: "The Résumé window opens in front. Above the form: a blue note on what it read and why it matters, an orange warning only if the file didn't read cleanly, and a checklist (“3 things to check”, or a green “Everything looks right”)." },
+    { id: "fits-wait", t: "Fit reads wait for your résumé", how: "Before saving, look at the bottom of the main window's sidebar.", expect: "An orange box says “Fit reads wait for your résumé”, with Check Résumé…." },
+    { id: "review", t: "Check each job and bullet", how: "In the Résumé window, check each job's title, company and dates. Any bullet marked orange looks like several achievements in one: click <b>Split into Bullets</b>. Fix whatever else is marked <b>To check</b>.", expect: "Each item turns to Done as you fix it. Split into Bullets keeps your words, one achievement per bullet. Note anything it read wrong." },
+    { id: "unsaved", t: "Closing without saving", how: "Change a word, then close the window with its red button. Try <b>Don't Save</b>, reopen it (<b>Settings ▸ Résumé ▸ Résumé…</b>), and check the word is back as it was.", expect: "The close button shows a dot while there are unsaved changes; closing asks Save, Don't Save or Cancel." },
+    { id: "save", t: "Save", how: "Click <b>Save</b> (or ⌘S). If anything is still marked, it asks <b>Keep Checking</b> or <b>Save Anyway</b>.", expect: "You're back where you opened it (Settings, if you came from there). The orange sidebar box goes, and fit reads start after your first sweep." },
+    { id: "contact", t: "Name and contact details", how: "<b>Settings ▸ Résumé ▸ Name and Contact…</b>: check them and click <b>Confirm</b>.", expect: "Name, email, phone and city are right; the status says “checked”." },
   ]},
   { id: "setup", title: "Set up your search", steps: [
-    { id: "import", t: "Import your résumé", how: "<b>RoleRadar ▸ Settings ▸ Résumé ▸ Import Résumé…</b>, then choose your résumé (PDF or Word).", expect: "A Résumé window opens with your jobs, dates and bullets filled in." },
-    { id: "review", t: "Review the résumé form", how: "In the Résumé window, check each job's title, company and dates. Fix anything wrong, add a bullet with <b>Add Bullet</b>, then <b>Save</b>.", expect: "What it read is mostly right; any job shown in orange needs a title. Note anything it got wrong." },
-    { id: "contact", t: "Name and contact details", how: "<b>Settings ▸ Résumé ▸ Name and Contact…</b>: check them and click <b>Confirm</b>.", expect: "Name, email, phone and city are right; the status says “checked”." },
     { id: "terms", t: "Search terms", how: "<b>Settings ▸ Search</b>: look at the suggested terms, remove any that don't fit, add one of your own.", expect: "The suggestions match the kind of work you want." },
     { id: "places", t: "Where you'll work", how: "<b>Settings ▸ Location</b>: add your town and a distance. Try <b>Current Location</b> once.", expect: "macOS asks for location only when you click Current Location; your town appears." },
     { id: "company", t: "Add a company", how: "<b>Settings ▸ Companies ▸ Add a Company</b>: type an employer you'd like to work for.", expect: "RoleRadar finds its job board, or says clearly that it couldn't." },
+    { id: "model", t: "Which Apple model you have", how: "<b>Settings ▸ General</b>: look under <b>Fit reads use</b>.", expect: "It names Apple's model on your Mac, e.g. “AFM 3 Core, 4,096 tokens”. If it's blank, turn on Apple Intelligence in System Settings." },
   ]},
   { id: "sweep", title: "Find and sort roles", steps: [
-    { id: "sweep-now", t: "First sweep", how: "Click <b>Sweep Now</b> in the toolbar.", expect: "Roles start appearing within a few seconds; the sweep finishes within a couple of minutes." },
-    { id: "fit", t: "Read a role", how: "Click a role near the top. Read its summary and fit (Match, Reach, Below level…).", expect: "You understand why it was rated the way it was." },
-    { id: "my-skills", t: "Something you have but your résumé doesn't show", how: "In a role's fit, find a red or yellow requirement you do have and click <b>I Have This…</b>. Say how you have it in one line, then <b>Save</b>. (All of them: <b>Settings ▸ Résumé ▸ My Skills…</b>.)", expect: "Within a minute the role's fit is read again and that row turns green." },
-    { id: "triage", t: "Make a call", how: "Mark one role <b>Interested</b> and one <b>Not for Me</b> (the toolbar, or the I and N keys).", expect: "The Interested one gets a star in All Roles; the Not for Me one goes to Trash, and Put Back returns it to Undecided." },
-    { id: "folders", t: "Sidebar folders", how: "In the sidebar, open a <b>Verdict</b>, a <b>Source</b> and (if you have roles in more than two places) a <b>Locations</b> folder. Click a section's name to fold it away.", expect: "Each folder lists just those roles; sources with no roles aren't listed." },
+    { id: "sweep-now", t: "First sweep", how: "Click <b>Sweep Now</b> in the toolbar.", expect: "Roles start appearing within a few seconds; the sweep finishes within a couple of minutes, then fit reads begin." },
+    { id: "fit", t: "Read a role", how: "Click a role near the top. Read its summary and fit (Match, Reach, Below level…).", expect: "You understand why it was rated the way it was. If a fit says “waiting”, Apple's model was busy; it's read again after the next sweep." },
+    { id: "my-skills", t: "Something you have but your résumé doesn't show", how: "In a role's fit, find a red or yellow requirement you do have and click <b>I Have This…</b>. Say how you have it in one line, then <b>Save</b>.", expect: "Within a minute the role's fit is read again and that row turns green." },
+    { id: "triage", t: "Make a call", how: "Mark one role <b>Interested</b> and one <b>Not for Me</b> (the toolbar, or the I and N keys).", expect: "The Interested one gets a star in All Roles; the Not for Me one goes to Trash, and Put Back returns it." },
+    { id: "folders", t: "Sidebar folders", how: "In the sidebar, open a <b>Verdict</b>, a <b>Source</b> and (if shown) a <b>Locations</b> folder.", expect: "Each lists just those roles." },
+    { id: "companies", t: "Companies", how: "Click <b>Companies</b> in the sidebar and choose a company. Add its website and a note. Then, on a role, click the company's name, and try <b>Add Website…</b> on a role whose company has none.", expect: "Each company has a card like a contact: links, other names, notes and its roles. Clicking a role there shows it." },
+    { id: "add-link", t: "A job board's copy of a job", how: "On a role from a job board (We Work Remotely, Job Bank…), open the posting and find the employer's own page for the job. Copy its address, then on the role click <b>Add Link…</b>, paste it, and try <b>Open and Use as Posting…</b> and <b>Use This Posting</b>.", expect: "It stays one role: the employer's posting becomes the role's, the job board's copy is listed under Also on, and your marks stay." },
     { id: "posting", t: "Open the posting", how: "On an Interested role, choose <b>Open Posting</b>, then try <b>Open in Safari</b>.", expect: "The job page opens; nothing asks you to sign in unexpectedly." },
   ]},
   { id: "apply", title: "Apply for a role", steps: [
-    { id: "apply-open", t: "Start an application", how: "On the Interested role, click <b>Apply</b>.", expect: "Your résumé opens on a page, laid out cleanly." },
+    { id: "apply-open", t: "Start an application", how: "On the Interested role, click <b>Apply</b> (or double-click it).", expect: "Your résumé opens on a page, laid out cleanly." },
     { id: "suggest", t: "Tailor with suggestions", how: "Click <b>Suggest</b>. Try <b>Use This</b> on one suggestion and <b>Move Up</b> on another.", expect: "Each change happens in the résumé; Move Up keeps the line inside its job." },
-    { id: "template", t: "Try the templates", how: "<b>Template</b> in the toolbar: try Classic, Modern and Compact. Then type a line somewhere in the résumé, bold a word in a bullet, and switch templates again.", expect: "Each looks tidy; switching never moves, loses or repeats anything you typed, and your bold stays." },
+    { id: "template", t: "Try the templates", how: "<b>Template</b> in the toolbar: try Classic, Modern and Compact.", expect: "Each looks tidy; switching never moves, loses or repeats anything you typed." },
     { id: "writing-tools", t: "Writing Tools", how: "Select a sentence, click <b>Writing Tools</b>, choose <b>Make Concise</b>, then <b>Replace</b>.", expect: "The window stays open; the change can be undone with ⌘Z." },
-    { id: "letter", t: "Cover letter", how: "Switch to <b>Cover Letter</b> and click <b>Draft with AI</b>. Read <b>Check Before Sending</b> in the panel on the right.", expect: "A sensible letter for this role appears. Any number that isn't in your résumé is listed with its sentence, so you can check it." },
+    { id: "letter", t: "Cover letter", how: "Switch to <b>Cover Letter</b> and click <b>Draft with AI</b>.", expect: "A sensible letter for this role appears; any number not in your résumé is listed for you to check." },
     { id: "ats", t: "ATS Check", how: "Click <b>ATS Check</b>.", expect: "You understand what it found and what to fix." },
-    { id: "pro", t: "Export and RoleRadar Pro", how: "Click <b>Export</b>. If it offers RoleRadar Pro, buy it (TestFlight purchases are free), then export a PDF.", expect: "The purchase completes; the PDF is named like Lastname_Resume_Company.pdf." },
-    { id: "applied", t: "Mark as applied", how: "Click <b>Mark as Applied</b>. Read the window that opens and try <b>Another Tip</b>, then <b>Done</b>. Look at the role in the main window.", expect: "A short celebration with next steps (send it, a follow-up tip, good luck). The role shows a paper plane and a tint, and appears in Applied." },
-    { id: "start-again", t: "Start again", how: "In another application, change the résumé a little, then choose <b>Edit ▸ Start Résumé Again…</b>.", expect: "The résumé goes back to the one you saved in Settings, in your last template; ⌘Z brings your changes back." },
-    { id: "plus-tab", t: "The + in a window's tab bar", how: "In the Apply window (and a posting window), show the tab bar if needed (<b>View ▸ Show Tab Bar</b>) and click <b>+</b>.", expect: "A list of your roles to open in the new tab, not an error." },
+    { id: "pro", t: "Export and RoleRadar Pro", how: "Click <b>Export</b>. If it offers RoleRadar Pro, try buying it (TestFlight purchases are free).", expect: "Pro may say it isn't available yet: that's expected until the App Store side is set up. Note what it says." },
+    { id: "applied", t: "Mark as applied (and the lock)", how: "Click <b>Mark as Applied</b>, read the window that opens, then <b>Done</b>. Try typing in the résumé, then switch to the Cover Letter and back.", expect: "A gray “Marked as applied: locked from editing” notice sits at the top; the title ends in “— Locked”; nothing can be typed, Suggest and ATS Check are off, and both documents stay in view. <b>Mark as Not Applied</b> unlocks them." },
+    { id: "start-again", t: "Start again", how: "In another application, change the résumé a little, then choose <b>Edit ▸ Start Résumé Again…</b>.", expect: "The résumé goes back to the one you saved; ⌘Z brings your changes back." },
   ]},
   { id: "everyday", title: "Everyday use", steps: [
-    { id: "safari", t: "Add a job from Safari", how: "<b>Settings ▸ Plugins</b>: check the Safari extension's status and click <b>Turn On in Safari…</b> if it's off. Then open a job posting on any site and click the RoleRadar button in Safari's toolbar.", expect: "The status turns to On in Safari; RoleRadar asks to add the posting, then opens it selected." },
-    { id: "appearance", t: "Make the window comfortable", how: "<b>Settings ▸ General</b>: try <b>Sidebar size</b>, <b>Role list text</b> and <b>Show company icons</b>.", expect: "The sidebar and the role list change size; companies show a logo or their initials." },
+    { id: "safari", t: "Add a job from Safari", how: "<b>Safari ▸ Settings ▸ Extensions</b>: turn on RoleRadar. Open a job posting on any site and click the RoleRadar button in Safari's toolbar.", expect: "It lists Title, Company, Location and Posting, each marked ✓ or Missing. Anything missing opens to type in; typing a location suggests towns. The bottom says “installed”. Add sends it to RoleRadar, which asks before adding it." },
+    { id: "appearance", t: "Make the window comfortable", how: "<b>Settings ▸ General</b>: try <b>Sidebar size</b>, <b>Role list text</b> and <b>Show company icons</b>.", expect: "The sidebar and the role list change size; companies show their initials on a colour." },
     { id: "notify", t: "Notifications", how: "Leave RoleRadar open for a while or run another sweep.", expect: "Notifications, if any, are useful rather than noisy." },
-    { id: "help", t: "Find an answer in Help", how: "<b>Help ▸ RoleRadar Help</b>: look up something you weren't sure about.", expect: "You found the answer." },
-    { id: "relaunch", t: "Quit and reopen", how: "Quit RoleRadar (⌘Q) and open it again.", expect: "Your roles, decisions and drafts are all still there." },
+    { id: "help", t: "Find an answer in Help", how: "<b>Help ▸ RoleRadar Help</b>: look up something you weren't sure about (try “Companies”).", expect: "You found the answer." },
+    { id: "relaunch", t: "Quit and reopen", how: "Quit RoleRadar (⌘Q) and open it again.", expect: "Your roles, decisions, company cards and drafts are all still there." },
   ]},
 ];
 const ALL = GROUPS.flatMap(g => g.steps);
 const LABELS = { pass: "Works", problem: "Problem", skip: "Skipped" };
-const KEY = "roleradar-beta-checklist";
+const KEY = "roleradar-beta-checklist-build9";   // a fresh list for build 9 (earlier answers stay under the old key)
 let state = { tester: "", mac: "", build: "", overall: "", items: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) state = Object.assign(state, s); } catch {}
 function keep() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
