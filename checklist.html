@@ -161,6 +161,9 @@ const GROUPS = [
     { id: "ats", t: "ATS Check", how: "Click <b>ATS Check</b>.", expect: "You understand what it found and what to fix." },
     { id: "pro", t: "Export and RoleRadar Pro", how: "Click <b>Export</b>. If it offers RoleRadar Pro, try buying it (TestFlight purchases are free).", expect: "Pro may say it isn't available yet: that's expected until the App Store side is set up. Note what it says." },
     { id: "applied", t: "Mark as applied (and the lock)", how: "Click <b>Mark as Applied</b>, read the window that opens, then <b>Done</b>. Try typing in the résumé, then switch to the Cover Letter and back.", expect: "A gray “Marked as applied: locked from editing” notice sits at the top; the title ends in “— Locked”; nothing can be typed, Suggest and ATS Check are off, and both documents stay in view. <b>Mark as Not Applied</b> unlocks them." },
+    { id: "apply-tabs-zoom", t: "Switch tabs at two sizes", how: "Switch between <b>Résumé</b> and <b>Cover Letter</b> several times. Then <b>Window ▸ Zoom Out</b> (⌘−) once and switch a few more times; <b>Window ▸ Actual Size</b> (⌘0) to finish.", expect: "No crash or freeze; both documents keep all their text and stay in view." },
+    { id: "apply-invisibles", t: "Show invisibles", how: "<b>View ▸ Show Invisibles</b> in both tabs, then <b>Hide Invisibles</b>.", expect: "Light grey marks show spaces, tabs and returns; they don't print or export, and they go away again." },
+    { id: "apply-undo-applied", t: "Undo Mark as Applied (build 10 and later)", how: "In an application you haven't sent, click <b>Mark as Applied</b> and close the window that opens. Then <b>Edit ▸ Undo Mark as Applied</b> (⌘Z) in the same window.", expect: "The role is no longer applied: the lock notice goes and you can type again. ⌘⇧Z marks it again." },
     { id: "start-again", t: "Start again", how: "In another application, change the résumé a little, then choose <b>Edit ▸ Start Résumé Again…</b>.", expect: "The résumé goes back to the one you saved; ⌘Z brings your changes back." },
   ]},
   { id: "everyday", title: "Everyday use", steps: [
@@ -168,7 +171,9 @@ const GROUPS = [
     { id: "appearance", t: "Make the window comfortable", how: "<b>Settings ▸ General</b>: try <b>Sidebar size</b>, <b>Role list text</b> and <b>Show company icons</b>.", expect: "The sidebar and the role list change size; companies show their initials on a colour." },
     { id: "notify", t: "Notifications", how: "Leave RoleRadar open for a while or run another sweep.", expect: "Notifications, if any, are useful rather than noisy." },
     { id: "help", t: "Find an answer in Help", how: "<b>Help ▸ RoleRadar Help</b>: look up something you weren't sure about (try “Companies”).", expect: "You found the answer." },
-    { id: "relaunch", t: "Quit and reopen", how: "Quit RoleRadar (⌘Q) and open it again.", expect: "Your roles, decisions, company cards and drafts are all still there." },
+    { id: "relaunch", t: "Quit and reopen", how: "Quit RoleRadar (⌘Q) and open it again.", expect: "It opens without a spinning wheel; your roles, decisions, company cards and drafts are all still there." },
+    { id: "zoom-window", t: "Text size after reopening the window", how: "Close the main window (⌘W), reopen it by clicking RoleRadar in the Dock, then press ⌘+ once and ⌘0.", expect: "Each press changes the size by one step (not two)." },
+    { id: "zoom-sheet", t: "Text size with a sheet open (build 10 and later)", how: "On a role you added yourself, choose <b>Role ▸ Edit Role…</b>, and with that sheet open press ⌘+, then ⌘0.", expect: "The main window's text grows and goes back; no alert sound." },
   ]},
 ];
 const ALL = GROUPS.flatMap(g => g.steps);
