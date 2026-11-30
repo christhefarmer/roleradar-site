@@ -31,7 +31,9 @@ and services described below, so it can find roles for you.</p>
 <li><b>Your settings</b> (search terms, places, companies, sources) are stored on the device.</li>
 <li><b>Your name and contact details, your résumé form and the skills you add</b> (My Skills) are stored on the device and used
 only there, for fit reads, templates and file names.</li>
-<li><b>Notifications</b> are created on the device. RoleRadar doesn't use push notification servers.</li>
+<li><b>Notifications</b> (such as new roles) are created on the device. With iCloud sync on, Apple's push service tells your other
+devices when your data in iCloud has changed, so they update in seconds; the push carries no content, and the data itself comes from
+your iCloud account.</li>
 </ul>
 
 <h2>iCloud sync</h2>
@@ -56,6 +58,9 @@ including your IP address, and their own privacy policies apply.</p>
     <td>Public job boards and company career systems (such as Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Job Bank and Eluta),
         and any job feeds you add</td>
     <td>Your search terms and places, and the companies on your list (to fetch their job postings)</td></tr>
+<tr><td>A sweep, with USAJOBS turned on (optional; you add your own USAJOBS API key)</td><td>USAJOBS (the US Office of Personnel Management)</td>
+    <td>Your search terms and US places, with your API key and the email address you requested it with, which USAJOBS requires on every
+        search. The key and email are kept in your device's keychain, aren't synced, and go only to USAJOBS.</td></tr>
 <tr><td>Adding or suggesting a company</td><td>The job-board systems RoleRadar checks</td><td>The company's name</td></tr>
 <tr><td>Opening a posting</td><td>The website you open, in RoleRadar's built-in browser</td>
     <td>What any web browser sends. Sign-ins and cookies are kept in RoleRadar's own web storage on your Mac.</td></tr>
