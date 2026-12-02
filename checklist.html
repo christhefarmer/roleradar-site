@@ -80,13 +80,13 @@
 </header>
 <main>
 <h1>Beta Checklist</h1>
-<p class="lede">Build 9. Start with <b>Reset RoleRadar</b> (step 2), then use RoleRadar as if you'd never seen it. Work down the list, mark each step <b>Works</b>, <b>Problem</b> or <b>Skipped</b>, and note what you saw, especially anything confusing, slow or surprising.</p>
+<p class="lede">Build 10 or later: the first with iCloud sync, the RoleRadar Pro subscription and the iPad, on a Mac, an iPad, or both. Start with <b>Reset RoleRadar</b> (step 2), then use RoleRadar as if you'd never seen it. Work down the list, mark each step <b>Works</b>, <b>Problem</b> or <b>Skipped</b>, and note what you saw, especially anything confusing, slow or surprising.</p>
 <p class="meta">Your answers stay in this browser as you go (nothing is sent until you choose to). When you're done, use <b>Email my results</b> or <b>Print</b> at the bottom.</p>
 
 <div class="panel">
   <div class="tester">
     <label class="field" for="tester">Your name <input id="tester" type="text" autocomplete="name" placeholder="e.g. Sam"></label>
-    <label class="field" for="mac">Your Mac and macOS <input id="mac" type="text" placeholder="e.g. MacBook Air M2, macOS 27.2"></label>
+    <label class="field" for="mac">Your Mac or iPad, and its system <input id="mac" type="text" placeholder="e.g. MacBook Air M2, macOS 27.2; iPad Air, iPadOS 27.2"></label>
     <label class="field" for="build">RoleRadar build <input id="build" type="text" placeholder="RoleRadar ▸ About, e.g. 1.0 (9)"></label>
   </div>
   <div class="print-only">
@@ -123,8 +123,8 @@
 <script>
 const GROUPS = [
   { id: "start", title: "Start fresh", steps: [
-    { id: "build", t: "Check you have build 9", how: "Open RoleRadar and choose <b>RoleRadar ▸ About RoleRadar</b>. Type the version in <b>RoleRadar build</b> above.", expect: "It says 1.0 (9). If it doesn't, update it in the TestFlight app first." },
-    { id: "reset", t: "Reset RoleRadar", how: "<b>RoleRadar ▸ Settings ▸ Advanced ▸ Reset RoleRadar…</b>, then <b>Reset RoleRadar</b> to confirm. Then quit RoleRadar (⌘Q) and open it again.", expect: "RoleRadar opens as it did the very first time: the Welcome window, no roles, no résumé. Files you exported before are still in your folders." },
+    { id: "build", t: "Check you have build 10 or later", how: "Mac: <b>RoleRadar ▸ About RoleRadar</b>. iPad: the TestFlight app shows the build under RoleRadar. Type the version in <b>RoleRadar build</b> above.", expect: "It says 1.0 (10) or a higher build. If it doesn't, update it in the TestFlight app first." },
+    { id: "reset", t: "Reset RoleRadar", how: "<b>RoleRadar ▸ Settings ▸ Advanced ▸ Reset RoleRadar…</b> (iPad: Settings, the gear in the toolbar, ▸ Advanced), then <b>Reset RoleRadar</b> to confirm. Then quit RoleRadar and open it again. If iCloud sync is on, turn it off first; the iCloud sync section turns it back on.", expect: "RoleRadar opens as it did the very first time: the Welcome window, no roles, no résumé. Files you exported before are still in your folders." },
     { id: "first-look", t: "First look", how: "Before clicking anything, look at the window for ten seconds.", expect: "It's clear what RoleRadar is for and what to do first. Write down what you think the first step is." },
     { id: "welcome", t: "Welcome and Getting Started", how: "Read the <b>Welcome to RoleRadar</b> window, then follow the <b>Getting Started</b> list (its buttons go to each step). <b>Help ▸ Welcome to RoleRadar</b> reopens it later.", expect: "It says your résumé is the important first step, and Getting Started ticks off each step as you do it." },
   ]},
@@ -147,23 +147,26 @@ const GROUPS = [
     { id: "fit", t: "Read a role", how: "Click a role near the top. Read its summary and fit (Match, Reach, Below level…).", expect: "You understand why it was rated the way it was. If a fit says “waiting”, Apple's model was busy; it's read again after the next sweep." },
     { id: "my-skills", t: "Something you have but your résumé doesn't show", how: "In a role's fit, find a red or yellow requirement you do have and click <b>I Have This…</b>. Say how you have it in one line, then <b>Save</b>.", expect: "Within a minute the role's fit is read again and that row turns green." },
     { id: "triage", t: "Make a call", how: "Mark one role <b>Interested</b> and one <b>Not for Me</b> (the toolbar, or the I and N keys).", expect: "The Interested one gets a star in All Roles; the Not for Me one goes to Trash, and Put Back returns it." },
+    { id: "swipe", t: "Swipe to decide", how: "In the role list, swipe a role right (two fingers on a Mac trackpad), then swipe another left. In Trash, swipe right on a role.", expect: "Right marks Interested (again to unmark), left is Not for Me, and in Trash right puts it back. A full swipe does it without tapping the button." },
     { id: "folders", t: "Sidebar folders", how: "In the sidebar, open a <b>Verdict</b>, a <b>Source</b> and (if shown) a <b>Locations</b> folder.", expect: "Each lists just those roles." },
     { id: "companies", t: "Companies", how: "Click <b>Companies</b> in the sidebar and choose a company. Add its website and a note. Then, on a role, click the company's name, and try <b>Add Website…</b> on a role whose company has none.", expect: "Each company has a card like a contact: links, other names, notes and its roles. Clicking a role there shows it." },
     { id: "add-link", t: "A job board's copy of a job", how: "On a role from a job board (We Work Remotely, Job Bank…), open the posting and find the employer's own page for the job. Copy its address, then on the role click <b>Add Link…</b>, paste it, and try <b>Open and Use as Posting…</b> and <b>Use This Posting</b>.", expect: "It stays one role: the employer's posting becomes the role's, the job board's copy is listed under Also on, and your marks stay." },
+    { id: "copy-posting", t: "Copy a posting's text", how: "On a role, find the copy icon (two boxes) at the top right of the posting, beside its toggle, and click it. Paste into Notes or TextEdit.", expect: "With Pro, the whole posting is copied and a check mark shows for a moment. Without Pro, it offers RoleRadar Pro." },
+    { id: "role-window", t: "A role in its own window", how: "<b>Settings ▸ General ▸ Double-click a role ▸ Role in Its Own Window</b>, then double-click a role. On iPad, touch and hold a role ▸ <b>Open Role in New Window</b>.", expect: "The role opens in a window of its own, with its fit and posting; the main list stays where it was." },
     { id: "posting", t: "Open the posting", how: "On an Interested role, choose <b>Open Posting</b>, then try <b>Open in Safari</b>.", expect: "The job page opens; nothing asks you to sign in unexpectedly." },
   ]},
   { id: "apply", title: "Apply for a role", steps: [
     { id: "apply-open", t: "Start an application", how: "On the Interested role, click <b>Apply</b> (or double-click it).", expect: "Your résumé opens on a page, laid out cleanly." },
-    { id: "suggest", t: "Tailor with suggestions", how: "Click <b>Suggest</b>. Try <b>Use This</b> on one suggestion and <b>Move Up</b> on another.", expect: "Each change happens in the résumé; Move Up keeps the line inside its job." },
+    { id: "suggest", t: "Tailor with suggestions", how: "In the sidebar on the right, choose the <b>Suggestions</b> tab (sparkles) and click <b>Suggest Tailoring</b>. Try <b>Remove</b> under Consider Cutting, <b>Move Up</b> under Lead With, and <b>Use This</b> under Reword.", expect: "Lines to cut come first, so you don't polish what you'll remove. Each change happens in the résumé; Move Up keeps the line inside its job." },
     { id: "template", t: "Try the templates", how: "<b>Template</b> in the toolbar: try Classic, Modern and Compact.", expect: "Each looks tidy; switching never moves, loses or repeats anything you typed." },
-    { id: "writing-tools", t: "Writing Tools", how: "Select a sentence, click <b>Writing Tools</b>, choose <b>Make Concise</b>, then <b>Replace</b>.", expect: "The window stays open; the change can be undone with ⌘Z." },
-    { id: "letter", t: "Cover letter", how: "Switch to <b>Cover Letter</b> and click <b>Draft with AI</b>.", expect: "A sensible letter for this role appears; any number not in your résumé is listed for you to check." },
-    { id: "ats", t: "ATS Check", how: "Click <b>ATS Check</b>.", expect: "You understand what it found and what to fix." },
-    { id: "pro", t: "Export and RoleRadar Pro", how: "Click <b>Export</b>. If it offers RoleRadar Pro, try buying it (TestFlight purchases are free).", expect: "Pro may say it isn't available yet: that's expected until the App Store side is set up. Note what it says." },
+    { id: "writing-tools", t: "Writing Tools", how: "Select a sentence, then in the sidebar choose the <b>Writing Tools</b> tab (or <b>Edit ▸ RoleRadar Writing Tools</b>, ⌃⌘W). Click <b>Make Concise</b>, read the result, then <b>Replace</b>.", expect: "Each tool is on its own line and easy to read in Light and Dark. Nothing jumps; Replace changes only your selection, and ⌘Z undoes it." },
+    { id: "letter", t: "Cover letter", how: "Switch to <b>Cover Letter</b>; in the sidebar's <b>Suggestions</b> tab, click <b>Draft with AI</b>.", expect: "A sensible letter for this role appears; any number not in your résumé is listed for you to check." },
+    { id: "ats", t: "ATS Check", how: "In the sidebar, choose the <b>ATS Check</b> tab (the checklist icon).", expect: "You understand what it found and what to fix." },
+    { id: "pro", t: "Subscribe to RoleRadar Pro, then export", how: "Mac: <b>RoleRadar ▸ Upgrade to RoleRadar Pro…</b>. iPad: <b>Settings ▸ General ▸ Subscribe…</b>. Choose Monthly or Yearly and subscribe (free in TestFlight). Then, in Apply, click <b>Export</b>.", expect: "Both plans show their price and that they renew, with Terms of Use and Privacy Policy links. Afterwards Settings ▸ General shows your plan and when it renews, with Manage Subscription…, and Export works. If the plans don't appear, note what it says: the App Store side may not be ready yet." },
     { id: "applied", t: "Mark as applied (and the lock)", how: "Click <b>Mark as Applied</b>, read the window that opens, then <b>Done</b>. Try typing in the résumé, then switch to the Cover Letter and back.", expect: "A gray “Marked as applied: locked from editing” notice sits at the top; the title ends in “— Locked”; nothing can be typed, Suggest and ATS Check are off, and both documents stay in view. <b>Mark as Not Applied</b> unlocks them." },
     { id: "apply-tabs-zoom", t: "Switch tabs at two sizes", how: "Switch between <b>Résumé</b> and <b>Cover Letter</b> several times. Then <b>Window ▸ Zoom Out</b> (⌘−) once and switch a few more times; <b>Window ▸ Actual Size</b> (⌘0) to finish.", expect: "No crash or freeze; both documents keep all their text and stay in view." },
     { id: "apply-invisibles", t: "Show invisibles", how: "<b>View ▸ Show Invisibles</b> in both tabs, then <b>Hide Invisibles</b>.", expect: "Light grey marks show spaces, tabs and returns; they don't print or export, and they go away again." },
-    { id: "apply-undo-applied", t: "Undo Mark as Applied (build 10 and later)", how: "In an application you haven't sent, click <b>Mark as Applied</b> and close the window that opens. Then <b>Edit ▸ Undo Mark as Applied</b> (⌘Z) in the same window.", expect: "The role is no longer applied: the lock notice goes and you can type again. ⌘⇧Z marks it again." },
+    { id: "apply-undo-applied", t: "Undo Mark as Applied", how: "In an application you haven't sent, click <b>Mark as Applied</b> and close the window that opens. Then <b>Edit ▸ Undo Mark as Applied</b> (⌘Z) in the same window.", expect: "The role is no longer applied: the lock notice goes and you can type again. ⌘⇧Z marks it again." },
     { id: "start-again", t: "Start again", how: "In another application, change the résumé a little, then choose <b>Edit ▸ Start Résumé Again…</b>.", expect: "The résumé goes back to the one you saved; ⌘Z brings your changes back." },
   ]},
   { id: "everyday", title: "Everyday use", steps: [
@@ -172,13 +175,29 @@ const GROUPS = [
     { id: "notify", t: "Notifications", how: "Leave RoleRadar open for a while or run another sweep.", expect: "Notifications, if any, are useful rather than noisy." },
     { id: "help", t: "Find an answer in Help", how: "<b>Help ▸ RoleRadar Help</b>: look up something you weren't sure about (try “Companies”).", expect: "You found the answer." },
     { id: "relaunch", t: "Quit and reopen", how: "Quit RoleRadar (⌘Q) and open it again.", expect: "It opens without a spinning wheel; your roles, decisions, company cards and drafts are all still there." },
-    { id: "zoom-window", t: "Text size after reopening the window", how: "Close the main window (⌘W), reopen it by clicking RoleRadar in the Dock, then press ⌘+ once and ⌘0.", expect: "Each press changes the size by one step (not two)." },
-    { id: "zoom-sheet", t: "Text size with a sheet open (build 10 and later)", how: "On a role you added yourself, choose <b>Role ▸ Edit Role…</b>, and with that sheet open press ⌘+, then ⌘0.", expect: "The main window's text grows and goes back; no alert sound." },
+    { id: "zoom-window", t: "Text size after reopening the window (Mac)", how: "Close the main window (⌘W), reopen it by clicking RoleRadar in the Dock, then press ⌘+ once and ⌘0.", expect: "Each press changes the size by one step (not two)." },
+    { id: "zoom-sheet", t: "Text size with a sheet open (Mac)", how: "On a role you added yourself, choose <b>Role ▸ Edit Role…</b>, and with that sheet open press ⌘+, then ⌘0.", expect: "The main window's text grows and goes back; no alert sound." },
+  ]},
+  { id: "sync", title: "iCloud sync (with a second Mac or an iPad; skip if you have one device)", steps: [
+    { id: "sync-on", t: "Turn on sync on both", how: "On each device: <b>Settings ▸ Advanced ▸ iCloud ▸ Sync with your other devices</b>. Read the note it shows, then turn it on.", expect: "It says what syncs and that it goes only to your own iCloud. Within a minute both show the same roles." },
+    { id: "sync-mark", t: "A decision reaches the other device", how: "Mark a role Interested on one device. Watch the other.", expect: "The star appears on the other device within a few seconds (on a Mac, up to a minute)." },
+    { id: "sync-term", t: "A search term reaches the other device", how: "Add or fix a search term on one device.", expect: "The other device shows it, with no message about a change “on another device too”." },
+    { id: "sync-sweep", t: "Sweep on one, see it on both", how: "Sweep on one device. Look at the bottom-left of the other's main window.", expect: "The new roles appear on both, and both say when the last sweep ran and how many roles are new." },
+    { id: "sync-offline", t: "Edited on two devices", how: "Turn off Wi-Fi on one device and change a draft there; change the same draft on the other. Turn Wi-Fi back on.", expect: "The Apply window says it was edited on two devices, and <b>Use the Other Version</b> swaps them. Nothing is lost." },
+  ]},
+  { id: "ipad", title: "iPad (skip if you're testing on a Mac only)", steps: [
+    { id: "ipad-sweep", t: "Sweep and switch apps", how: "Tap <b>Sweep Now</b>, then switch to another app and come back.", expect: "The sweep keeps going with progress from the system, and the roles are there when you come back." },
+    { id: "ipad-auto", t: "Sweep automatically", how: "<b>Settings ▸ General ▸ Sweep automatically ▸ About Every 4 Hours</b>. Leave the iPad charging overnight.", expect: "The next morning there's a newer sweep than the one you ran." },
+    { id: "ipad-text", t: "Text size", how: "<b>Settings ▸ General ▸ Role text</b>: try a larger size, then read a posting.", expect: "The posting is comfortable to read at arm's length." },
+    { id: "ipad-resume", t: "A Word résumé from Files", how: "<b>Settings ▸ Résumé ▸ Import Résumé…</b>: choose a .docx from Files.", expect: "It reads cleanly, as on the Mac." },
+    { id: "ipad-export", t: "Export and share", how: "In Apply, export a PDF and a Word file (Pro).", expect: "The share sheet opens; Save to Files and AirDrop work." },
+    { id: "ipad-safari", t: "Add a job from Safari on iPad", how: "The iPad's <b>Settings ▸ Apps ▸ Safari ▸ Extensions ▸ RoleRadar</b>: turn it on. On a job posting in Safari, tap the extensions button ▸ <b>RoleRadar</b> ▸ <b>Add to RoleRadar</b>.", expect: "The posting is added to RoleRadar, as on the Mac." },
+    { id: "ipad-help", t: "Help on iPad", how: "<b>Settings ▸ RoleRadar Help</b>: look something up.", expect: "Help opens and reads well on the iPad." },
   ]},
 ];
 const ALL = GROUPS.flatMap(g => g.steps);
 const LABELS = { pass: "Works", problem: "Problem", skip: "Skipped" };
-const KEY = "roleradar-beta-checklist-build9";   // a fresh list for build 9 (earlier answers stay under the old key)
+const KEY = "roleradar-beta-checklist-build10";   // a fresh list for build 10 (earlier answers stay under the old keys)
 let state = { tester: "", mac: "", build: "", overall: "", items: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) state = Object.assign(state, s); } catch {}
 function keep() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
@@ -260,7 +279,7 @@ for (const k of ["tester", "mac", "build", "overall"]) {
   f.addEventListener("input", () => { state[k] = f.value; keep(); updateLinks(); });
 }
 function summary() {
-  const lines = [`RoleRadar beta: ${state.tester || "tester"} · ${state.mac || "Mac?"} · build ${state.build || "?"}`];
+  const lines = [`RoleRadar beta: ${state.tester || "tester"} · ${state.mac || "device?"} · build ${state.build || "?"}`];
   for (const g of GROUPS) {
     lines.push("", g.title.toUpperCase());
     for (const s of g.steps) {
@@ -293,7 +312,7 @@ function printFields() {
     let p = document.getElementById("print-" + k);
     if (!p) continue;
     p.textContent = "";
-    const labels = { tester: "Name", mac: "Mac and macOS", build: "RoleRadar build", overall: "Most confusing moment / what to change first" };
+    const labels = { tester: "Name", mac: "Mac or iPad, and system", build: "RoleRadar build", overall: "Most confusing moment / what to change first" };
     p.append(el("b", {}, labels[k] + ": "));
     if (state[k]) p.append(document.createTextNode(state[k]));
     else if (k === "overall") { for (let i = 0; i < 4; i++) p.append(el("div", { class: "write-line" })); }
