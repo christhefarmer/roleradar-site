@@ -22,7 +22,7 @@
     helps you triage and apply.</p>
     <span class="badge">Coming soon to the App Store for iPad and Mac</span>
     <p class="requires">For Macs with Apple silicon and macOS 27 or later, and iPads that support Apple Intelligence with iPadOS 27
-    or later. Apple Intelligence must be turned on.</p>
+    or later. Apple Intelligence must be turned on. <a href="#requirements">Requirements</a></p>
   </div>
 </section>
 
@@ -43,6 +43,39 @@ RoleRadar server. <a href="privacy.html">Read the privacy policy</a>.</p>
 <p>RoleRadar Pro is a subscription, US$7.99 a month or US$59.99 a year, and one subscription covers your iPad and Mac. It shows
 every role, searches unlimited companies, runs <a href="plugins.html">plugin sources</a> on the Mac, and lets you export your
 résumé and cover letters. Cancel any time in the App Store.</p>
+
+<h2 id="requirements">Requirements</h2>
+<p>RoleRadar reads each posting against your résumé with Apple Intelligence, on the device, so it needs a Mac or iPad that
+runs Apple Intelligence, with Apple Intelligence turned on (<b>Apple Intelligence &amp; Siri</b> in Settings, or System Settings on a Mac) and
+available in your language and region.</p>
+<table>
+<tr><th></th><th>What you need</th></tr>
+<tr><td>Mac</td><td>A Mac with Apple silicon (M1 or later) and macOS 27 or later. Intel Macs aren't supported.</td></tr>
+<tr><td>iPad</td><td>An iPad that supports Apple Intelligence, with iPadOS 27 or later. Apple lists which iPads do on its
+    <a href="https://www.apple.com/apple-intelligence/">Apple Intelligence page</a>.</td></tr>
+<tr><td>Both</td><td>An internet connection for sweeps. An iCloud account only if you turn on sync. Plugins run on the Mac.</td></tr>
+</table>
+
+<h3>Where it runs best</h3>
+<p>RoleRadar works on every Mac and iPad above, and works the same way on each. What differs is the on-device model Apple gives
+the device. Some Macs get Apple's larger model, which reads twice as much text at once (8,192 tokens rather than 4,096), so a
+long posting is read in fewer pieces and less of it has to be trimmed to fit. In our testing, an M5 Pro Mac mini gets the larger
+model and an M1 MacBook Air with 8&nbsp;GB gets the standard one; we also test on an M4 iPad Air.</p>
+<p>A fit read takes a few seconds per role, one role at a time, so the first sweep of a new search takes the longest.</p>
+
+<h3>Coming soon: Private Cloud Compute</h3>
+<p>RoleRadar is built to use <b>Private Cloud Compute</b>, Apple Intelligence's larger model on Apple's own servers, once Apple
+approves it for RoleRadar.
+It reads a whole posting and your whole résumé in one go, with no trimming, so every supported Mac and iPad would get
+the same full reads, whatever its memory.</p>
+<ul>
+<li>It needs no different device: the Macs and iPads above are the ones that can use it.</li>
+<li>It will be <b>off unless you turn it on</b>. With it on, the posting and your résumé go to Apple's Private Cloud Compute
+for each read, which Apple designs so that what's sent is used only for that request and isn't kept. RoleRadar's developer
+receives nothing, as now.</li>
+<li>Apple sets a limit on how many requests each person can make; reads beyond it would run on your device, as today.</li>
+<li>The <a href="privacy.html">privacy policy</a> will say so before it arrives. It depends on Apple's approval, so there's no date yet.</li>
+</ul>
 </main>
 <footer class="site">
   <span>© 2026 Chris Potrebka. All rights reserved.</span><a href="plugins.html">Plugins</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="copyright.html">Copyright</a>
